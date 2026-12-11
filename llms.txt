@@ -1,28 +1,30 @@
 # Color Master — Color Palette Generator & HEX to RGB Converter
 
-> Color Master is a free, 100% client-side color palette generator, gradient designer, and universal color code converter for web designers and front-end developers.
+> Color Master is a free, 100% client-side color palette generator, UI contrast validator, and universal design-token exporter for web designers and front-end developers.
 
 Website: https://color-generator.corelumetech.in/
 Developer & Publisher: Corelume Tech (https://corelumetech.in)
-Privacy Policy: 100% Client-Side Processing. No user data, files, or strings are collected, stored, or transmitted to any server.
+Contact: contact@corelumetech.in
+Privacy Policy: 100% Client-Side Processing. No user data, files, images, or palettes are collected, stored, or transmitted to any server.
 
 ## Overview
-Color Master is a free, 100% client-side color palette generator, gradient designer, and universal color code converter for web designers and front-end developers.
+Color Master runs on a color-accurate neutral Corelume Studio canvas (Paper Light and Studio Dark) and combines a 5-column interactive palette deck, live UI & CVD vision sandbox, 10-step tonal scales, multi-stop CSS gradient studio, WCAG 2.1 + APCA contrast lab, and quantized image color extraction.
 
 ## Core Features
-- Random and harmonious color palette generation (Monochromatic, Analogous, Complementary, Triadic)
-- Universal code conversion for CSS Variables, Flutter/Dart, SwiftUI, and Android XML
-- Interactive Shades & Tints generator (10 tint steps, 10 shade steps)
-- CSS Linear and Radial Gradient maker with live visual preview
-- Pixel-level Image Color Extractor with interactive loupe and palette generation
-- WCAG AA and AAA accessibility contrast ratio checker
-- High-resolution PNG palette export
+- Interactive 5-column Studio Palette Deck with Spacebar generation, 8 harmony modes (Smart Random, Monochromatic, Analogous, Complementary, Triadic, Split-Comp, Warm Retro, Pastel), column lock/unlock, drag-and-drop reordering, inline 9-step shade popovers, 30-step undo/redo history, and local browser saved palette library
+- Live UI Preview Sandbox with role mapping shuffle and 5-mode Color-Blindness (CVD) Simulator (Normal, Protanopia, Deuteranopia, Tritanopia, Achromatopsia)
+- Universal Code & Token Exporter outputting CSS Variables (HEX + OKLCH), Tailwind v4 @theme, W3C Design Tokens JSON, Flutter/Dart, SwiftUI, and Android XML
+- Base Color Inspector & 10-step Shades/Tints Scale (50 to 950) with instant HEX, RGB, HSL, and OKLCH conversion
+- Interactive CSS Gradient Studio supporting Linear, Radial, and Conic gradients, 2 or 3 color stops, rotatable angle dial (0–360deg), and curated presets
+- WCAG 2.1 AA/AAA & APCA Lc Contrast Lab with editable sample text, color swap, and hue-preserving Auto-Fix Contrast
+- K-means quantized Image Color Extractor (6 dominant clusters with percentage coverage) and 5x magnified circular pixel-grid crosshair loupe
+- High-resolution PNG Palette Poster and vector SVG swatch export
 
 ## Benchmarks & Technical Specifications
-- 16.7+ Million RGB/HEX colors supported
-- 100% Client-side privacy (0 external API requests for color data)
-- 0ms processing latency with instant browser rendering
-- 100% WCAG 2.1 compliance checking accuracy
+- 16.7M+ sRGB/HEX colors supported with OKLCH perceptual readouts
+- 5 Color-Blindness (CVD) simulation matrices applied in linear sRGB
+- 6 production code and design-token export formats
+- 0ms server latency with 100% local browser execution
 
 ## Ecosystem Tools by Corelume Tech
 - Omni Calculator: https://calculator.corelumetech.in/

@@ -43,13 +43,15 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Random and harmonious color palette generator",
-        "Universal code conversion (CSS, Flutter, SwiftUI, Android XML)",
-        "10-step Shades & Tints generator",
-        "Interactive CSS Gradient Maker with live preview",
-        "Image Color Extractor with interactive pixel loupe",
-        "WCAG AA & AAA accessibility contrast checker",
-        "High-resolution PNG palette export"
+        "Interactive 5-column studio palette deck with spacebar generation, lock/unlock, drag-and-drop reorder, and 30-step undo/redo history",
+        "8 harmony generators including Smart Random, Monochromatic, Analogous, Complementary, Triadic, Split-Comp, Warm Retro, and Pastel",
+        "Live UI Preview Sandbox with role mapping shuffle and 5-mode Color-Blindness (CVD) Simulator (Normal, Protanopia, Deuteranopia, Tritanopia, Achromatopsia)",
+        "Universal code exporter for CSS Variables (HEX + OKLCH), Tailwind v4 @theme, W3C Design Tokens JSON, Flutter/Dart, SwiftUI, and Android XML",
+        "10-step Shades & Tints scale (50 to 950) with click-to-copy HEX, RGB, and OKLCH",
+        "Interactive CSS Gradient Studio supporting Linear, Radial, and Conic gradients with 2 or 3 stops and angle dial",
+        "WCAG 2.1 AA/AAA and APCA Lc Contrast Lab with one-click Auto-Fix Contrast",
+        "K-means quantized Image Color Extractor with coverage percentages and 5x circular pixel-grid crosshair loupe",
+        "High-resolution PNG palette poster export, SVG swatch export, and local browser palette library"
       ],
       "author": {
         "@type": "Organization",
@@ -105,31 +107,39 @@
           "name": "How does Color Master generate harmonious color palettes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Color Master uses color harmony algorithms based on the standard 360-degree color wheel, calculating exact angular offsets for Monochromatic, Analogous, Complementary, and Triadic color harmonies."
+            "text": "Color Master uses perceptual color harmony algorithms across 8 modes: Smart Random, Monochromatic, Analogous, Complementary, Triadic, Split-Comp, Warm Retro, and Pastel. Press Spacebar to cycle unlocked swatches while keeping locked columns fixed, and step backward or forward through a 30-palette undo/redo history."
           }
         },
         {
           "@type": "Question",
-          "name": "Is Color Master completely free and private to use?",
+          "name": "How do the Live UI Preview Sandbox and Color-Blindness (CVD) Simulator work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Color Master is 100% free with no account registration required. All color calculations, canvas pixel sampling, and conversions run directly inside your browser client-side with zero data sent to external servers."
+            "text": "The Live UI Preview Sandbox applies your active 5-color palette directly to a miniature SaaS interface with navigation, hero card, stat tiles, chips, and charts. You can shuffle role mappings and switch the CVD Vision Simulator between Normal, Protanopia, Deuteranopia, Tritanopia, and Achromatopsia to verify accessibility across both the palette deck and live UI."
           }
         },
         {
           "@type": "Question",
-          "name": "How do I convert color palettes to CSS, Flutter, or SwiftUI code?",
+          "name": "What code formats and design tokens can I export?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Click the \"Select\" icon on any color swatch to add it to your selection bar, then click \"Convert Selected\". The Universal Converter instantly produces ready-to-copy code snippets for CSS Custom Properties, Flutter Color arrays, SwiftUI Color structs, and Android XML color resources."
+            "text": "The Universal Code Exporter outputs ready-to-paste CSS Variables (with both HEX and OKLCH), Tailwind v4 @theme blocks, W3C Design Tokens JSON, Flutter/Dart Color constants, SwiftUI Color extensions, and Android XML color resources. You can also download high-resolution PNG palette posters and vector SVG swatch cards."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I extract color codes directly from an image or screenshot?",
+          "name": "How does Auto-Fix Contrast work in the WCAG 2.1 + APCA Contrast Lab?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. In the Image Color Extractor & Picker section, upload any PNG, JPG, or WEBP image. The tool automatically detects 5 dominant palette colors and provides an interactive magnifying loupe allowing you to click anywhere on the image to sample exact pixel HEX codes."
+            "text": "Color Master computes both the WCAG 2.1 contrast ratio and the APCA Lc perceptual lightness score in real time. Clicking Auto-Fix Contrast adjusts the foreground color's lightness in HSL while preserving its original hue until the pair reaches at least 4.5:1 AA compliance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I extract dominant palettes and inspect exact pixels from an image?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Upload any PNG, JPG, or WEBP image locally in your browser. Color Master runs k-means color quantization to surface 6 dominant colors with percentage coverage, and provides a 5x magnified circular pixel-grid crosshair loupe so you can click to sample exact pixel colors."
           }
         }
       ]
@@ -137,524 +147,845 @@
   ]
 }
     </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Theme FOUC prevention -->
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('corelume-theme') || 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://quge5.com/88/tag.min.js" data-zone="268764" async data-cfasync="false"></script>
     <link rel="icon" href="favicon.jpg" type="image/jpeg">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Main Color Display -->
-        <div class="color-display" id="main-display">
-            <h1 id="display-hex">Color Palette Generator & HEX to RGB Converter</h1>
-            <p id="display-rgb">rgb(99, 102, 241)</p>
+    <!-- Top Studio Bar -->
+    <header class="studio-topbar">
+        <div class="topbar-inner">
+            <a href="https://corelumetech.in" class="brand-lockup" aria-label="Corelume Tech Home">
+                <span class="brand-badge"><i class="fa-solid fa-swatchbook"></i></span>
+                <span class="brand-serial">CORELUME // 01</span>
+                <span class="led-dot" title="100% Client-Side Active"></span>
+                <span class="brand-pill">CLIENT-SIDE</span>
+            </a>
+
+            <nav class="suite-nav" aria-label="Corelume Tools Suite">
+                <a href="https://calculator.corelumetech.in/" class="suite-link">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/" class="suite-link active" aria-current="page">Color</a>
+                <a href="https://dev-tools.corelumetech.in/" class="suite-link">Dev</a>
+                <a href="https://password-generator.corelumetech.in/" class="suite-link">Password</a>
+                <a href="https://qr-generator.corelumetech.in/" class="suite-link">QR</a>
+                <a href="https://text-tools.corelumetech.in/" class="suite-link">Text</a>
+            </nav>
+
+            <div class="studio-controls">
+                <button id="btn-shortcuts" class="icon-chip" type="button" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+                    <i class="fa-regular fa-keyboard"></i>
+                </button>
+                <button id="btn-sfx-toggle" class="icon-chip" type="button" title="Toggle Tactile Click Audio" aria-pressed="false">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                    <span>SFX</span>
+                </button>
+                <button id="btn-theme-toggle" class="icon-chip" type="button" title="Toggle Paper Light / Studio Dark (T)" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
         </div>
+    </header>
 
-        <main class="main-content">
-            <!-- Controls Section -->
-            <section class="controls-section">
-                <div class="card input-card">
-                    <h2>Color Input</h2>
-                    <div class="input-group flex-group">
-                        <input type="color" id="color-picker" value="#6366f1">
-                        <input type="text" id="hex-input" value="#6366F1" placeholder="#HEX">
+    <!-- Tactile Hardware Hero Header -->
+    <section class="tool-hero reveal-1">
+        <div class="hero-row">
+            <div>
+                <h1>Color Palette Generator &amp; HEX to RGB Converter</h1>
+                <p class="hero-subtitle">Color-accurate 5-column palette deck, OKLCH &amp; Tailwind v4 exporter, live UI &amp; CVD vision sandbox, APCA contrast lab, and quantized image loupe.</p>
+            </div>
+            <div class="hero-pills">
+                <span class="status-pill"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side</span>
+                <span class="status-pill"><i class="fa-solid fa-eye-slash"></i> Zero Tracking</span>
+                <span class="status-pill mono"><kbd>Space</kbd> Generate</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="studio-main">
+        <!-- WORKSPACE 1: Interactive 5-Column Studio Palette Deck -->
+        <section class="panel workspace-deck reveal-1" aria-label="Studio Palette Deck">
+            <div class="deck-toolbar">
+                <div class="harmony-strip" id="harmony-modes" role="tablist" aria-label="Harmony Modes">
+                    <button type="button" class="mode-pill active" data-harmony="smart">Smart Random</button>
+                    <button type="button" class="mode-pill" data-harmony="monochromatic">Monochromatic</button>
+                    <button type="button" class="mode-pill" data-harmony="analogous">Analogous</button>
+                    <button type="button" class="mode-pill" data-harmony="complementary">Complementary</button>
+                    <button type="button" class="mode-pill" data-harmony="triadic">Triadic</button>
+                    <button type="button" class="mode-pill" data-harmony="split">Split-Comp</button>
+                    <button type="button" class="mode-pill" data-harmony="retro">Warm Retro</button>
+                    <button type="button" class="mode-pill" data-harmony="pastel">Pastel</button>
+                </div>
+
+                <div class="deck-actions">
+                    <button type="button" id="btn-generate-deck" class="btn-tactile btn-accent" title="Generate Palette (Space)">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <span>Generate</span>
+                        <kbd class="btn-kbd">Space</kbd>
+                    </button>
+                    <div class="btn-group">
+                        <button type="button" id="btn-undo" class="btn-tactile btn-icon-only" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                        <button type="button" id="btn-redo" class="btn-tactile btn-icon-only" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
                     </div>
-                    
-                    <div class="rgb-inputs">
-                        <div class="input-group">
-                            <label>R</label>
-                            <input type="number" id="rgb-r" min="0" max="255" value="99">
+                    <button type="button" id="btn-save-palette" class="btn-tactile" title="Save Current Palette">
+                        <i class="fa-regular fa-bookmark"></i>
+                        <span>Save</span>
+                    </button>
+                    <button type="button" id="btn-toggle-saved" class="btn-tactile" aria-expanded="false">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Saved (<span id="saved-count">0</span>)</span>
+                    </button>
+                    <button type="button" id="btn-export-png" class="btn-tactile" title="Download High-Res PNG Poster">
+                        <i class="fa-regular fa-image"></i>
+                        <span>Export Palette PNG Poster</span>
+                    </button>
+                    <button type="button" id="btn-export-svg" class="btn-tactile" title="Download Vector SVG Swatch">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                        <span>Export Palette SVG</span>
+                    </button>
+                    <button type="button" id="btn-export-active" class="btn-tactile" title="Export Palette Code">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Export Code</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Saved Palettes Drawer -->
+            <div id="saved-palettes-drawer" class="saved-drawer" hidden>
+                <div class="saved-drawer-header">
+                    <div class="drawer-title">
+                        <span class="mono-label">LOCAL PALETTE LIBRARY</span>
+                        <span class="drawer-sub">Stored in browser localStorage</span>
+                    </div>
+                    <button type="button" id="btn-close-saved" class="icon-chip" aria-label="Close Saved Drawer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="saved-palettes-list" class="saved-list"></div>
+            </div>
+
+            <!-- 5-Column Color Board -->
+            <div class="palette-deck" id="palette-deck">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- WORKSPACE 2: Live UI Preview Sandbox & Color-Blindness (CVD) Simulator -->
+        <section class="panel workspace-sandbox reveal-2" aria-label="Live UI Preview Sandbox and CVD Simulator">
+            <div class="section-topbar">
+                <div class="section-heading">
+                    <span class="section-index">02 //</span>
+                    <h2>Live UI Preview Sandbox &amp; CVD Vision Simulator</h2>
+                </div>
+                <div class="sandbox-controls">
+                    <button type="button" id="btn-shuffle-roles" class="btn-tactile">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <span>Shuffle Role Mapping</span>
+                    </button>
+                    <button type="button" id="btn-toggle-sandbox" class="btn-tactile" aria-expanded="true">
+                        <i class="fa-solid fa-chevron-up"></i>
+                        <span>Hide Preview</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CVD Vision Simulator Bar -->
+            <div class="cvd-bar">
+                <span class="cvd-label"><i class="fa-solid fa-eye"></i> Vision Simulation:</span>
+                <div class="cvd-pills" id="cvd-modes" role="radiogroup" aria-label="Color Blindness Simulation">
+                    <button type="button" class="mode-pill active" data-cvd="normal">Normal</button>
+                    <button type="button" class="mode-pill" data-cvd="protanopia">Protanopia</button>
+                    <button type="button" class="mode-pill" data-cvd="deuteranopia">Deuteranopia</button>
+                    <button type="button" class="mode-pill" data-cvd="tritanopia">Tritanopia</button>
+                    <button type="button" class="mode-pill" data-cvd="achromatopsia">Achromatopsia</button>
+                </div>
+                <span id="cvd-status-note" class="cvd-note mono">1:1 sRGB True Color</span>
+            </div>
+
+            <div id="sandbox-body" class="sandbox-body">
+                <!-- Role mapping pills -->
+                <div class="role-map-bar" id="role-map-bar"></div>
+
+                <!-- Live miniature SaaS / Editorial UI Mockup -->
+                <div class="ui-mockup" id="ui-mockup">
+                    <div class="mock-navbar">
+                        <div class="mock-brand">
+                            <span class="mock-logo-dot"></span>
+                            <span>PulseMetrics</span>
                         </div>
-                        <div class="input-group">
-                            <label>G</label>
-                            <input type="number" id="rgb-g" min="0" max="255" value="102">
+                        <div class="mock-nav-links">
+                            <span>Overview</span>
+                            <span>Analytics</span>
+                            <span>Tokens</span>
                         </div>
-                        <div class="input-group">
-                            <label>B</label>
-                            <input type="number" id="rgb-b" min="0" max="255" value="241">
+                        <button type="button" class="mock-nav-cta">Launch</button>
+                    </div>
+
+                    <div class="mock-grid">
+                        <div class="mock-hero-card">
+                            <span class="mock-chip">RELEASE v4.2</span>
+                            <h3>Ship calibrated interfaces faster.</h3>
+                            <p>Live role-mapped preview powered directly by your 5-column palette and CVD matrix.</p>
+                            <div class="mock-btn-row">
+                                <button type="button" class="mock-btn-primary">Deploy System</button>
+                                <button type="button" class="mock-btn-secondary">Inspect Specs</button>
+                            </div>
                         </div>
-                    </div>
-                    <button class="btn-random" id="btn-random"><i class="fa-solid fa-shuffle"></i> Random Color</button>
-                </div>
 
-                <!-- Selection Actions moved to floating bar at the bottom -->
-            </section>
+                        <div class="mock-side-col">
+                            <div class="mock-stats-row">
+                                <div class="mock-stat-tile">
+                                    <span class="mock-stat-label">Active Tokens</span>
+                                    <strong class="mock-stat-val">1,420</strong>
+                                    <span class="mock-stat-delta">+14.2%</span>
+                                </div>
+                                <div class="mock-stat-tile">
+                                    <span class="mock-stat-label">Contrast Pass</span>
+                                    <strong class="mock-stat-val">98.6%</strong>
+                                    <span class="mock-stat-delta">AA / AAA</span>
+                                </div>
+                            </div>
 
-            <!-- Shades & Tints Section -->
-            <section class="shades-section" style="margin-bottom: 40px; grid-column: 1 / -1;">
-                <h2>Shades & Tints</h2>
-                <div class="shades-container" id="shades-container" style="display: flex; height: 60px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-                    <!-- Filled by JS -->
-                </div>
-            </section>
-
-            <!-- Palette Generation Section -->
-            <section class="palette-section">
-                <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
-                    <h2 style="margin:0;">Generated Palettes</h2>
-                    <button class="btn-random" id="btn-export-png" style="width:auto; padding: 10px 20px; font-size: 0.9rem;"><i class="fa-solid fa-download"></i> Export as PNG</button>
-                </div>
-                
-                <div class="palette-container">
-                    <h3>Monochromatic</h3>
-                    <div class="palette" id="palette-mono">
-                        <!-- Filled by JS -->
-                    </div>
-                </div>
-
-                <div class="palette-container">
-                    <h3>Analogous</h3>
-                    <div class="palette" id="palette-analogous">
-                        <!-- Filled by JS -->
-                    </div>
-                </div>
-
-                <div class="palette-container">
-                    <h3>Complementary & Split</h3>
-                    <div class="palette" id="palette-complementary">
-                        <!-- Filled by JS -->
-                    </div>
-                </div>
-
-                <div class="palette-container">
-                    <h3>Triadic</h3>
-                    <div class="palette" id="palette-triadic">
-                        <!-- Filled by JS -->
-                    </div>
-                </div>
-            </section>
-
-            <!-- Advanced Tools Section -->
-            <section class="advanced-tools-section">
-                <!-- CSS Gradient Maker -->
-                <div class="card gradient-card">
-                    <h2>CSS Gradient Maker</h2>
-                    <div class="flex-group">
-                        <div class="input-group">
-                            <label>Color 1</label>
-                            <input type="color" id="grad-color1" value="#6366f1">
-                        </div>
-                        <div class="input-group">
-                            <label>Color 2</label>
-                            <input type="color" id="grad-color2" value="#ec4899">
-                        </div>
-                        <div class="input-group" style="flex:1;">
-                            <label>Angle (<span id="grad-angle-val">90</span>&deg;)</label>
-                            <input type="range" id="grad-angle" min="0" max="360" value="90" style="width:100%; height:40px;">
+                            <div class="mock-chart-card">
+                                <div class="mock-chart-head">
+                                    <span>Palette Distribution</span>
+                                    <span class="mock-chip-subtle">LIVE</span>
+                                </div>
+                                <div class="mock-bars">
+                                    <div class="mock-bar-col"><div class="mock-bar b1" style="height: 68%;"></div><span>01</span></div>
+                                    <div class="mock-bar-col"><div class="mock-bar b2" style="height: 90%;"></div><span>02</span></div>
+                                    <div class="mock-bar-col"><div class="mock-bar b3" style="height: 54%;"></div><span>03</span></div>
+                                    <div class="mock-bar-col"><div class="mock-bar b4" style="height: 82%;"></div><span>04</span></div>
+                                    <div class="mock-bar-col"><div class="mock-bar b5" style="height: 64%;"></div><span>05</span></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="gradient-preview" id="gradient-preview" style="height: 120px; border-radius:12px; border:1px solid var(--border-color); margin-bottom: 15px;"></div>
-                    <div class="code-block" style="margin-bottom:0;">
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE 3: Shades/Tints Scale, Gradient Studio, Contrast Lab & Quantized Image Picker -->
+        <section class="workspace-lab reveal-3" aria-label="Color Lab Tools">
+            <!-- 3A. Base Color Inspector & 10-Step Shades & Tints Scale -->
+            <div class="panel lab-scale-panel">
+                <div class="section-topbar">
+                    <div class="section-heading">
+                        <span class="section-index">03 //</span>
+                        <h2>Base Inspector &amp; 10-Step Shades/Tints Scale (50&ndash;950)</h2>
+                    </div>
+                    <div class="inspector-actions">
+                        <button type="button" id="btn-random" class="btn-tactile">
+                            <i class="fa-solid fa-dice"></i>
+                            <span>Random Base</span>
+                        </button>
+                        <button type="button" id="btn-sync-to-deck" class="btn-tactile" title="Generate Deck Harmony from Base Color">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Build Deck</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="inspector-bar">
+                    <div class="inspector-swatch-wrap">
+                        <input type="color" id="color-picker" value="#E04400" aria-label="Active Base Color Picker">
+                        <div class="inspector-meta">
+                            <strong id="display-hex" class="mono">#E04400</strong>
+                            <span id="display-rgb" class="mono">rgb(224, 68, 0)</span>
+                        </div>
+                    </div>
+
+                    <div class="inspector-inputs">
+                        <div class="field-group">
+                            <label for="hex-input">HEX</label>
+                            <input type="text" id="hex-input" value="#E04400" maxlength="7" spellcheck="false">
+                        </div>
+                        <div class="field-group num">
+                            <label for="rgb-r">R</label>
+                            <input type="number" id="rgb-r" min="0" max="255" value="224">
+                        </div>
+                        <div class="field-group num">
+                            <label for="rgb-g">G</label>
+                            <input type="number" id="rgb-g" min="0" max="255" value="68">
+                        </div>
+                        <div class="field-group num">
+                            <label for="rgb-b">B</label>
+                            <input type="number" id="rgb-b" min="0" max="255" value="0">
+                        </div>
+                    </div>
+
+                    <div class="inspector-readouts">
+                        <button type="button" id="copy-base-hsl" class="readout-chip mono" title="Copy HSL">
+                            <span>HSL:</span> <strong id="display-hsl">18°, 100%, 44%</strong>
+                        </button>
+                        <button type="button" id="copy-base-oklch" class="readout-chip mono" title="Copy OKLCH">
+                            <span>OKLCH:</span> <strong id="display-oklch">60.9% 0.211 35.1</strong>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="shades-scale" id="shades-container" aria-label="10-Step Shades and Tints Scale">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- 3B. Two-column Lab Grid: Gradient Studio & Contrast Lab -->
+            <div class="lab-two-col">
+                <!-- CSS Gradient Studio -->
+                <div class="panel gradient-panel">
+                    <div class="section-topbar compact">
+                        <div class="section-heading">
+                            <span class="section-index">04 //</span>
+                            <h2>CSS Gradient Studio</h2>
+                        </div>
+                        <div class="stop-count-toggle">
+                            <button type="button" class="mode-pill active" id="btn-stops-2">2 Stops</button>
+                            <button type="button" class="mode-pill" id="btn-stops-3">3 Stops</button>
+                        </div>
+                    </div>
+
+                    <div class="grad-type-bar" id="grad-type-modes">
+                        <button type="button" class="mode-pill active" data-grad-type="linear">Linear</button>
+                        <button type="button" class="mode-pill" data-grad-type="radial">Radial</button>
+                        <button type="button" class="mode-pill" data-grad-type="conic">Conic</button>
+                    </div>
+
+                    <div class="grad-controls-grid">
+                        <div class="grad-stops-row">
+                            <div class="stop-control">
+                                <label for="grad-color1">Stop 1</label>
+                                <div class="stop-picker-pair">
+                                    <input type="color" id="grad-color1" value="#E04400">
+                                    <span id="grad-hex1" class="mono">#E04400</span>
+                                </div>
+                            </div>
+                            <div class="stop-control" id="grad-stop2-wrap" hidden>
+                                <label for="grad-color2-mid">Mid</label>
+                                <div class="stop-picker-pair">
+                                    <input type="color" id="grad-color2-mid" value="#F59E0B">
+                                    <span id="grad-hex-mid" class="mono">#F59E0B</span>
+                                </div>
+                            </div>
+                            <div class="stop-control">
+                                <label for="grad-color2">Stop 2</label>
+                                <div class="stop-picker-pair">
+                                    <input type="color" id="grad-color2" value="#161614">
+                                    <span id="grad-hex2" class="mono">#161614</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="angle-dial-wrap" id="grad-angle-control">
+                            <div class="angle-dial" id="grad-angle-dial" role="slider" aria-label="Gradient Angle Dial" aria-valuemin="0" aria-valuemax="360" aria-valuenow="135" tabindex="0">
+                                <div class="dial-needle" id="grad-dial-needle"></div>
+                                <span class="dial-center"></span>
+                            </div>
+                            <div class="angle-slider-wrap">
+                                <label for="grad-angle">Angle (<span id="grad-angle-val" class="mono">135</span>&deg;)</label>
+                                <input type="range" id="grad-angle" min="0" max="360" value="135">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grad-presets">
+                        <span class="preset-label">Presets:</span>
+                        <button type="button" class="preset-chip" data-preset="#E04400,#F59E0B,#161614">Sunset Tape</button>
+                        <button type="button" class="preset-chip" data-preset="#0055FF,#05855B">Cobalt Mint</button>
+                        <button type="button" class="preset-chip" data-preset="#D61B44,#E04400,#F5F3EE">Bauhaus Warm</button>
+                        <button type="button" class="preset-chip" data-preset="#17191C,#3C404A">Graphite</button>
+                    </div>
+
+                    <div class="gradient-preview" id="gradient-preview"></div>
+
+                    <div class="code-block">
                         <div class="code-header">
-                            <span>CSS Code</span>
-                            <button class="btn-copy" data-target="code-gradient"><i class="fa-regular fa-copy"></i></button>
+                            <span>CSS BACKGROUND</span>
+                            <button type="button" class="btn-copy" data-target="code-gradient" aria-label="Copy Gradient CSS">
+                                <i class="fa-regular fa-copy"></i> Copy CSS
+                            </button>
                         </div>
                         <pre id="code-gradient"></pre>
                     </div>
                 </div>
 
-                <!-- WCAG Contrast Checker -->
-                <div class="card contrast-card">
-                    <h2>WCAG Contrast Checker</h2>
-                    <div class="flex-group">
-                        <div class="input-group">
-                            <label>Background</label>
-                            <input type="color" id="contrast-bg" value="#0f172a">
+                <!-- WCAG 2.1 + APCA Contrast Lab -->
+                <div class="panel contrast-panel">
+                    <div class="section-topbar compact">
+                        <div class="section-heading">
+                            <span class="section-index">05 //</span>
+                            <h2>WCAG 2.1 + APCA Contrast Lab</h2>
                         </div>
-                        <div class="input-group">
-                            <label>Foreground</label>
-                            <input type="color" id="contrast-fg" value="#ffffff">
+                        <div class="contrast-actions">
+                            <button type="button" id="btn-swap-contrast" class="btn-tactile" title="Swap Background & Foreground">
+                                <i class="fa-solid fa-right-left"></i>
+                                <span>Swap</span>
+                            </button>
+                            <button type="button" id="btn-autofix-contrast" class="btn-tactile btn-accent" title="Adjust foreground lightness in HSL to reach >= 4.5:1">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Auto-Fix Contrast</span>
+                            </button>
                         </div>
                     </div>
-                    <div class="contrast-preview" id="contrast-preview">
-                        Preview Text
+
+                    <div class="contrast-pickers">
+                        <div class="contrast-input-box">
+                            <label for="contrast-bg">Background</label>
+                            <div class="contrast-pair">
+                                <input type="color" id="contrast-bg" value="#161614">
+                                <input type="text" id="contrast-bg-hex" value="#161614" maxlength="7" spellcheck="false" aria-label="Background HEX">
+                            </div>
+                        </div>
+                        <div class="contrast-input-box">
+                            <label for="contrast-fg">Foreground</label>
+                            <div class="contrast-pair">
+                                <input type="color" id="contrast-fg" value="#F5F3EE">
+                                <input type="text" id="contrast-fg-hex" value="#F5F3EE" maxlength="7" spellcheck="false" aria-label="Foreground HEX">
+                            </div>
+                        </div>
                     </div>
-                    <div class="contrast-results">
-                        <div class="result-item">
-                            <span>Ratio:</span>
-                            <strong id="contrast-ratio">21.00:1</strong>
+
+                    <div class="contrast-preview-box" id="contrast-preview">
+                        <div class="contrast-sample-large" id="contrast-sample-large" contenteditable="true" spellcheck="false">Large UI Heading (18pt Bold)</div>
+                        <div class="contrast-sample-body" id="contrast-sample-body" contenteditable="true" spellcheck="false">Click to edit sample copy. Verify legibility against WCAG 2.1 AA/AAA and APCA Lc perceptual contrast thresholds.</div>
+                    </div>
+
+                    <div class="contrast-scores-grid">
+                        <div class="score-tile">
+                            <span class="score-label">WCAG 2.1 Ratio</span>
+                            <strong id="contrast-ratio" class="mono">17.16:1</strong>
                         </div>
-                        <div class="result-item">
-                            <span>AA (4.5:1):</span>
-                            <span id="contrast-aa" class="badge pass">Pass</span>
+                        <div class="score-tile">
+                            <span class="score-label">APCA Perceptual</span>
+                            <strong id="contrast-apca" class="mono">Lc 101.4</strong>
                         </div>
-                        <div class="result-item">
-                            <span>AAA (7.0:1):</span>
-                            <span id="contrast-aaa" class="badge pass">Pass</span>
+                    </div>
+
+                    <div class="contrast-badges-grid">
+                        <div class="badge-row">
+                            <span>AA Normal (&ge;4.5:1)</span>
+                            <span id="contrast-aa" class="badge pass">PASS</span>
+                        </div>
+                        <div class="badge-row">
+                            <span>AA Large (&ge;3.0:1)</span>
+                            <span id="contrast-aa-large" class="badge pass">PASS</span>
+                        </div>
+                        <div class="badge-row">
+                            <span>AAA Normal (&ge;7.0:1)</span>
+                            <span id="contrast-aaa" class="badge pass">PASS</span>
+                        </div>
+                        <div class="badge-row">
+                            <span>AAA Large (&ge;4.5:1)</span>
+                            <span id="contrast-aaa-large" class="badge pass">PASS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3C. Quantized Image Color Extractor & 5x Magnified Pixel Loupe -->
+            <div class="panel extractor-panel">
+                <div class="section-topbar">
+                    <div class="section-heading">
+                        <span class="section-index">06 //</span>
+                        <h2>Quantized Image Color Extractor &amp; 5x Pixel Loupe</h2>
+                    </div>
+                    <div class="extractor-actions">
+                        <label for="image-upload" class="btn-tactile btn-accent upload-label">
+                            <i class="fa-regular fa-folder-open"></i>
+                            <span>Upload Image</span>
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                        <button type="button" id="btn-sample-image" class="btn-tactile">
+                            <i class="fa-solid fa-shapes"></i>
+                            <span>Load Test Pattern</span>
+                        </button>
+                        <button type="button" id="btn-send-extracted" class="btn-tactile" hidden>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Apply to Deck</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="extractor-grid">
+                    <div class="extractor-canvas-col">
+                        <div id="image-dropzone" class="image-dropzone">
+                            <i class="fa-regular fa-image"></i>
+                            <p>Drop a PNG, JPG, or WEBP here, or click <strong>Upload Image</strong>.</p>
+                            <span>K-means quantization extracts 6 dominant colors with % coverage; hover for 5x pixel crosshair loupe.</span>
+                        </div>
+
+                        <div class="image-preview-container" id="image-preview-container" hidden>
+                            <canvas id="image-canvas"></canvas>
+                            <div id="color-loupe" class="color-loupe" hidden>
+                                <canvas id="loupe-canvas" width="110" height="110"></canvas>
+                                <div class="loupe-crosshair"></div>
+                                <span id="loupe-hex" class="loupe-hex mono">#000000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="extractor-results-col">
+                        <div class="sub-block">
+                            <h3>Dominant Quantized Colors (6 Clusters)</h3>
+                            <div class="extracted-grid" id="palette-extracted">
+                                <p class="empty-hint">Upload an image or load the test pattern to compute dominant color clusters.</p>
+                            </div>
+                        </div>
+
+                        <div class="sub-block">
+                            <div class="sub-head-row">
+                                <h3>Picked Pixel Colors</h3>
+                                <button type="button" id="btn-clear-picked" class="link-btn" hidden>Clear</button>
+                            </div>
+                            <div class="picked-grid" id="palette-picked">
+                                <p class="empty-hint">Click anywhere on the image canvas to sample exact pixel HEX codes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Swiss Editorial Technical Specification Sheet -->
+        <section class="panel spec-sheet" aria-label="Technical Specifications & FAQ">
+            <div class="spec-byline">
+                <div class="byline-left">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Engineered &amp; Verified by <strong>Corelume Tools Engineering Team</strong></span>
+                </div>
+                <div class="byline-right">
+                    <time datetime="2026-12-11">Updated: December 2026</time>
+                    <span class="verified-pill">100% Client-Side Verified</span>
+                </div>
+            </div>
+
+            <div class="spec-upper-grid">
+                <div class="spec-intro">
+                    <h2>About Color Master</h2>
+                    <p>Color Master is a free, 100% client-side color palette generator, UI contrast validator, and universal design-token exporter engineered on a color-accurate neutral studio canvas.</p>
+
+                    <div class="benchmark-grid">
+                        <div class="bench-tile">
+                            <strong class="mono">16.7M+</strong>
+                            <span>sRGB Colors</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong class="mono">5 Modes</strong>
+                            <span>CVD Simulation</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong class="mono">6 Formats</strong>
+                            <span>Code &amp; Tokens</span>
+                        </div>
+                        <div class="bench-tile">
+                            <strong class="mono">0ms</strong>
+                            <span>Server Latency</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Image Palette Extractor -->
-                <div class="card extractor-card">
-                    <h2>Image Color Extractor & Picker</h2>
-                    <p class="selection-info">Upload an image to extract its dominant colors, or <strong>click anywhere on the image</strong> to pick a specific pixel color!</p>
-                    <input type="file" id="image-upload" accept="image/*" class="file-input" style="margin-bottom: 15px;">
-                    
-                    <div class="image-preview-container" id="image-preview-container" style="position: relative; overflow: hidden; border-radius: 8px; cursor: crosshair; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.2);">
-                        <canvas id="image-canvas" style="max-width: 100%; height: auto; display: block; border-radius: 8px;"></canvas>
-                        <!-- Loupe for color picking preview -->
-                        <div id="color-loupe" style="position: absolute; width: 60px; height: 60px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 10px rgba(0,0,0,0.5); pointer-events: none; display: none; transform: translate(-50%, -50%); z-index: 10;"></div>
-                    </div>
-                    
-                    <h3 style="margin-top:20px; margin-bottom:10px; font-size: 1rem; color: #a5b4fc;">Dominant Colors</h3>
-                    <div class="palette" id="palette-extracted" style="margin-bottom: 20px;">
-                        <!-- Filled by JS -->
-                    </div>
-                    
-                    <h3 style="margin-bottom:10px; font-size: 1rem; color: #a5b4fc;">Picked Colors</h3>
-                    <div class="palette" id="palette-picked" style="margin-bottom: 0;">
-                        <!-- Filled by JS -->
-                    </div>
+                <div class="takeaways-box">
+                    <h3><i class="fa-solid fa-bolt"></i> Key Capabilities</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i><span>Generate 5-column palettes across 8 harmony algorithms with Spacebar cycling, column locking, drag-and-drop reordering, and 30-step undo/redo.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Preview palettes directly inside a live SaaS UI sandbox and test under Protanopia, Deuteranopia, Tritanopia, and Achromatopsia matrices.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Export directly to CSS Variables (HEX + OKLCH), Tailwind v4 <code>@theme</code>, W3C Design Tokens JSON, Flutter/Dart, SwiftUI, and Android XML.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Check WCAG 2.1 AA/AAA ratios and APCA <code>Lc</code> scores with one-click hue-preserving Auto-Fix Contrast.</span></li>
+                        <li><i class="fa-solid fa-check"></i><span>Extract 6 dominant colors via k-means clustering and inspect individual pixels with a 5x magnified crosshair loupe.</span></li>
+                    </ul>
                 </div>
-            </section>
-            
-            <!-- Rich SEO & EEAT Authority Section -->
-    <section class="seo-footer card" style="margin-top: 35px; padding: 32px 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); grid-column: 1 / -1; width: 100%;">
-        
-        <!-- Author Byline & Content Freshness -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 14px; margin-bottom: 24px; font-size: 0.85rem; color: #94a3b8;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-halved" style="color: #38bdf8;"></i>
-                <span>Engineered & Verified by <strong>Corelume Tools Engineering Team</strong></span>
             </div>
-            <div>
-                <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                <time datetime="2026-10-26">Updated: October 2026</time> &bull; <span style="color: #10b981; font-weight: 600;">100% Client-Side Verified</span>
+
+            <div class="spec-table-wrap">
+                <h3>Studio Specification Matrix</h3>
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Color Master</th>
+                            <th>Typical Web Generators</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Client-Side Privacy &amp; Offline Execution</td>
+                            <td class="cell-yes"><i class="fa-solid fa-check"></i> 100% Local Canvas &amp; JS</td>
+                            <td class="cell-muted">Often telemetry-heavy</td>
+                        </tr>
+                        <tr>
+                            <td>Modern Color Spaces &amp; Token Export</td>
+                            <td class="cell-yes"><i class="fa-solid fa-check"></i> OKLCH, Tailwind v4, W3C JSON</td>
+                            <td class="cell-muted">HEX/RGB only</td>
+                        </tr>
+                        <tr>
+                            <td>Live UI Sandbox + 5-Mode CVD Simulator</td>
+                            <td class="cell-yes"><i class="fa-solid fa-check"></i> Built-in &amp; Instant</td>
+                            <td class="cell-muted">Paywalled or separate</td>
+                        </tr>
+                        <tr>
+                            <td>WCAG 2.1 + APCA Lc + Auto-Fix Contrast</td>
+                            <td class="cell-yes"><i class="fa-solid fa-check"></i> Included Free</td>
+                            <td class="cell-muted">Manual guesswork</td>
+                        </tr>
+                        <tr>
+                            <td>Quantized Image Extractor + 5x Pixel Loupe</td>
+                            <td class="cell-yes"><i class="fa-solid fa-check"></i> K-Means + Coverage %</td>
+                            <td class="cell-muted">Basic 1px sampling</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-        </div>
 
-        <!-- Direct Answer Definition -->
-        <h2 style="font-size: 1.6rem; color: #f8fafc; margin-bottom: 12px; font-weight: 700;">About Color Master</h2>
-        <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">Color Master is a free, 100% client-side color palette generator, gradient designer, and universal color code converter engineered for modern web designers and front-end developers.</p>
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>How does Color Master generate harmonious color palettes?</summary>
+                        <p>Color Master uses perceptual color harmony algorithms across 8 modes: Smart Random, Monochromatic, Analogous, Complementary, Triadic, Split-Comp, Warm Retro, and Pastel. Press Spacebar to cycle unlocked swatches while keeping locked columns fixed, and step backward or forward through a 30-palette undo/redo history.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do the Live UI Preview Sandbox and Color-Blindness (CVD) Simulator work?</summary>
+                        <p>The Live UI Preview Sandbox applies your active 5-color palette directly to a miniature SaaS interface with navigation, hero card, stat tiles, chips, and charts. You can shuffle role mappings and switch the CVD Vision Simulator between Normal, Protanopia, Deuteranopia, Tritanopia, and Achromatopsia to verify accessibility across both the palette deck and live UI.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What code formats and design tokens can I export?</summary>
+                        <p>The Universal Code Exporter outputs ready-to-paste CSS Variables (with both HEX and OKLCH), Tailwind v4 <code>@theme</code> blocks, W3C Design Tokens JSON, Flutter/Dart Color constants, SwiftUI Color extensions, and Android XML color resources. You can also download high-resolution PNG palette posters and vector SVG swatch cards.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How does Auto-Fix Contrast work in the WCAG 2.1 + APCA Contrast Lab?</summary>
+                        <p>Color Master computes both the WCAG 2.1 contrast ratio and the APCA <code>Lc</code> perceptual lightness score in real time. Clicking Auto-Fix Contrast adjusts the foreground color's lightness in HSL while preserving its original hue until the pair reaches at least 4.5:1 AA compliance.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I extract dominant palettes and inspect exact pixels from an image?</summary>
+                        <p>Yes. Upload any PNG, JPG, or WEBP image locally in your browser. Color Master runs k-means color quantization to surface 6 dominant colors with percentage coverage, and provides a 5x magnified circular pixel-grid crosshair loupe so you can click to sample exact pixel colors.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
 
-        <!-- Benchmark Statistics Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 28px;">
-            
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">16.7M+</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Supported Colors</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">100%</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Client-Side & Private</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">0ms</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Server Latency</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">4+</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Export Code Frameworks</div>
-        </div>
-  
-        </div>
-
-        <!-- Key Takeaways Box (For AI Citations & Fast Extraction) -->
-        <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
-            <h3 style="color: #38bdf8; font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-bolt"></i> Key Takeaways & Quick Facts
-            </h3>
-            <ul style="list-style: none; padding: 0; margin: 0; color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
-                
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Generate random harmonious palettes across Monochromatic, Analogous, Complementary, and Triadic schemes.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Instant export to CSS Variables, Flutter/Dart, SwiftUI, and Android XML resources in one click.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Sample pixel colors from uploaded images with a real-time magnifying loupe.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Test text and background combinations against WCAG 2.1 AA (4.5:1) and AAA (7.0:1) contrast standards.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>All processing runs locally in browser memory with zero tracking and zero server storage.</span>
-        </li>
-  
-            </ul>
-        </div>
-
-        <!-- Feature Specification & Comparison Table -->
-        <h3 style="font-size: 1.25rem; color: #f8fafc; margin-bottom: 14px; font-weight: 600;">How Color Master Compares</h3>
-        <div style="overflow-x: auto; margin-bottom: 32px;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; color: #cbd5e1; background: rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden;">
-                <thead>
-                    <tr style="background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15);">
-                        <th style="padding: 12px 14px; color: #f8fafc;">Feature</th>
-                        <th style="padding: 12px 14px; color: #38bdf8; text-align: center;">Color Master</th>
-                        <th style="padding: 12px 14px; color: #94a3b8; text-align: center;">Standard Web Tools</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Client-Side Privacy (Zero Tracking)</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Often tracked</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Universal Framework Export (Flutter, SwiftUI, Android)</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Rarely supported</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Precision Image Loupe Pixel Picker</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Basic or missing</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Built-in WCAG AA & AAA Contrast Verification</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Paid add-on</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">100% Free with No Sign-Up</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Subscription paywalls</td>
-        </tr>
-  
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Semantic FAQ Section -->
-        <h2 style="font-size: 1.45rem; color: #f8fafc; margin-bottom: 16px; font-weight: 700;">Frequently Asked Questions</h2>
-        <div>
-            
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> How does Color Master generate harmonious color palettes?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Color Master uses color harmony algorithms based on the standard 360-degree color wheel, calculating exact angular offsets for Monochromatic, Analogous, Complementary, and Triadic color harmonies.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Is Color Master completely free and private to use?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. Color Master is 100% free with no account registration required. All color calculations, canvas pixel sampling, and conversions run directly inside your browser client-side with zero data sent to external servers.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> How do I convert color palettes to CSS, Flutter, or SwiftUI code?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Click the "Select" icon on any color swatch to add it to your selection bar, then click "Convert Selected". The Universal Converter instantly produces ready-to-copy code snippets for CSS Custom Properties, Flutter Color arrays, SwiftUI Color structs, and Android XML color resources.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Can I extract color codes directly from an image or screenshot?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. In the Image Color Extractor & Picker section, upload any PNG, JPG, or WEBP image. The tool automatically detects 5 dominant palette colors and provides an interactive magnifying loupe allowing you to click anywhere on the image to sample exact pixel HEX codes.</p>
-        </article>
-  
-        </div>
-    </section>
-
-    
-    <!-- Trust, Authority & Cross-Linking Footer -->
-    <footer class="card cross-link-footer" style="text-align: center; margin-top: 40px; padding: 28px 20px; border-radius: 16px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; grid-column: 1 / -1;">
-        <div style="margin-bottom: 18px;">
-            <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1;"><strong>Corelume Tools Suite:</strong> 
-                <a href="https://calculator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Calculator</a> | 
-                <a href="https://color-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Color Generator</a> | 
-                <a href="https://dev-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Dev Tools</a> | 
-                <a href="https://password-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Password Generator</a> | 
-                <a href="https://qr-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">QR Generator</a> | 
-                <a href="https://text-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Text Tools</a>
+        <!-- Cross-Linking & Legal Footer -->
+        <footer class="panel studio-footer">
+            <div class="footer-suite">
+                <strong>Corelume Tools Suite:</strong>
+                <a href="https://calculator.corelumetech.in/">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/">Color Generator</a>
+                <a href="https://dev-tools.corelumetech.in/">Dev Tools</a>
+                <a href="https://password-generator.corelumetech.in/">Password Generator</a>
+                <a href="https://qr-generator.corelumetech.in/">QR Generator</a>
+                <a href="https://text-tools.corelumetech.in/">Text Tools</a>
+            </div>
+            <div class="footer-legal-links">
+                <a href="#about" class="open-legal-modal" data-tab="about">About</a>
+                <span>&bull;</span>
+                <a href="#privacy" class="open-legal-modal" data-tab="privacy">Privacy Policy</a>
+                <span>&bull;</span>
+                <a href="#terms" class="open-legal-modal" data-tab="terms">Terms of Service</a>
+                <span>&bull;</span>
+                <a href="#contact" class="open-legal-modal" data-tab="contact">Contact Support</a>
+                <span>&bull;</span>
+                <a href="https://color-generator.corelumetech.in/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+            </div>
+            <p class="footer-copy">
+                &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private &amp; Secure.
             </p>
-        </div>
-        <div style="margin-bottom: 16px; font-size: 0.85rem; color: #94a3b8;">
-            <a href="#about" class="open-legal-modal" data-tab="about" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">About</a> &bull;
-            <a href="#privacy" class="open-legal-modal" data-tab="privacy" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Privacy Policy</a> &bull;
-            <a href="#terms" class="open-legal-modal" data-tab="terms" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Terms of Service</a> &bull;
-            <a href="#contact" class="open-legal-modal" data-tab="contact" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Contact Support</a> &bull;
-            <a href="https://color-generator.corelumetech.in/llms.txt" target="_blank" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">llms.txt</a>
-        </div>
-        <p style="margin: 0; font-size: 0.8rem; color: #64748b;">
-            &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private & Secure.
-        </p>
-    </footer>
-
+        </footer>
     </main>
-    </div>
-    <!-- Floating Selection Bar -->
-    <div class="card selection-card floating-bar" id="selection-bar" style="display:none;">
-        <div class="selection-content">
-            <div class="selection-stats">
-                <span id="selected-count">0 Selected</span>
-                <button class="btn-clear-selection" id="btn-clear-selection"><i class="fa-solid fa-xmark"></i> Clear</button>
-            </div>
+
+    <!-- Floating Selection Dock -->
+    <div class="floating-dock" id="selection-bar" hidden>
+        <div class="dock-left">
+            <span id="selected-count" class="dock-count mono">0 Selected</span>
             <div class="selected-colors-preview" id="selected-colors-preview"></div>
         </div>
-        <button class="btn-convert" id="btn-open-converter"><i class="fa-solid fa-code"></i> Convert Selected</button>
+        <div class="dock-actions">
+            <button type="button" class="btn-tactile" id="btn-clear-selection">
+                <i class="fa-solid fa-xmark"></i>
+                <span>Clear</span>
+            </button>
+            <button type="button" class="btn-tactile btn-accent" id="btn-open-converter">
+                <i class="fa-solid fa-code"></i>
+                <span>Export Code</span>
+            </button>
+        </div>
     </div>
-  
-    <!-- Toast -->
-    <div id="toast" class="toast">Copied to clipboard!</div>
 
-    <!-- Converter Modal -->
-    <div class="modal-overlay" id="converter-modal">
-        <div class="modal-content">
+    <!-- Non-blocking Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Universal Code Exporter Modal -->
+    <div class="modal-overlay" id="converter-modal" hidden>
+        <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="converter-modal-title">
             <div class="modal-header">
-                <h2>Universal Converter</h2>
-                <button class="btn-close-modal" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+                <div>
+                    <h2 id="converter-modal-title">Universal Code &amp; Token Exporter</h2>
+                    <p id="export-source-note" class="modal-sub mono">Exporting 5 colors</p>
+                </div>
+                <button type="button" class="icon-chip" id="btn-close-modal" aria-label="Close Exporter Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
+
+            <div class="export-tabs" id="export-tabs" role="tablist">
+                <button type="button" class="mode-pill active" data-export-tab="css">CSS Variables</button>
+                <button type="button" class="mode-pill" data-export-tab="tailwind">Tailwind v4 @theme</button>
+                <button type="button" class="mode-pill" data-export-tab="w3c">W3C Design Tokens</button>
+                <button type="button" class="mode-pill" data-export-tab="flutter">Flutter / Dart</button>
+                <button type="button" class="mode-pill" data-export-tab="swiftui">SwiftUI</button>
+                <button type="button" class="mode-pill" data-export-tab="android">Android XML</button>
+            </div>
+
             <div class="modal-body">
-                <div class="code-block">
-                    <div class="code-header">
-                        <span>CSS Variables</span>
-                        <button class="btn-copy" data-target="code-css"><i class="fa-regular fa-copy"></i></button>
+                <div class="export-pane" data-export-pane="css">
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>CSS CUSTOM PROPERTIES (HEX + OKLCH)</span>
+                            <button type="button" class="btn-copy" data-target="code-css"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-css"></pre>
                     </div>
-                    <pre id="code-css"></pre>
                 </div>
 
-                <div class="code-block">
-                    <div class="code-header">
-                        <span>Flutter / Dart</span>
-                        <button class="btn-copy" data-target="code-flutter"><i class="fa-regular fa-copy"></i></button>
+                <div class="export-pane" data-export-pane="tailwind" hidden>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>TAILWIND CSS v4 @theme</span>
+                            <button type="button" class="btn-copy" data-target="code-tailwind"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-tailwind"></pre>
                     </div>
-                    <pre id="code-flutter"></pre>
                 </div>
 
-                <div class="code-block">
-                    <div class="code-header">
-                        <span>SwiftUI / iOS</span>
-                        <button class="btn-copy" data-target="code-swiftui"><i class="fa-regular fa-copy"></i></button>
+                <div class="export-pane" data-export-pane="w3c" hidden>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>W3C DESIGN TOKENS FORMAT JSON</span>
+                            <button type="button" class="btn-copy" data-target="code-w3c"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-w3c"></pre>
                     </div>
-                    <pre id="code-swiftui"></pre>
                 </div>
-                
-                <div class="code-block">
-                    <div class="code-header">
-                        <span>Android XML</span>
-                        <button class="btn-copy" data-target="code-android"><i class="fa-regular fa-copy"></i></button>
+
+                <div class="export-pane" data-export-pane="flutter" hidden>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>FLUTTER / DART CONSTANTS</span>
+                            <button type="button" class="btn-copy" data-target="code-flutter"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-flutter"></pre>
                     </div>
-                    <pre id="code-android"></pre>
+                </div>
+
+                <div class="export-pane" data-export-pane="swiftui" hidden>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>SWIFTUI COLOR EXTENSION</span>
+                            <button type="button" class="btn-copy" data-target="code-swiftui"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-swiftui"></pre>
+                    </div>
+                </div>
+
+                <div class="export-pane" data-export-pane="android" hidden>
+                    <div class="code-block">
+                        <div class="code-header">
+                            <span>ANDROID XML RESOURCES</span>
+                            <button type="button" class="btn-copy" data-target="code-android"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                        <pre id="code-android"></pre>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-    
-    <script src="script.js"></script>
 
-    
-
-
-    
-    
-
-
-  
-
-<!-- Legal & Transparency Modal -->
-<div id="legal-modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; padding: 20px;">
-    <div style="background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); position: relative; color: #f8fafc;">
-        <button id="legal-modal-close" style="position: absolute; top: 18px; right: 20px; background: rgba(255, 255, 255, 0.1); border: none; color: #f8fafc; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-        <div style="display: flex; gap: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px; margin-bottom: 20px;">
-            <button id="tab-about" class="legal-tab-btn" style="background: none; border: none; color: #38bdf8; font-weight: 600; font-size: 1rem; cursor: pointer;">About Us</button>
-            <button id="tab-privacy" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Privacy Policy</button>
-            <button id="tab-terms" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Terms of Service</button>
-            <button id="tab-contact" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Contact</button>
-        </div>
-        <div id="content-about" class="legal-content">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">About Corelume Tools</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, string transformation, and password generation executes directly inside your browser's local sandbox.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Founded & engineered by Corelume Tech. Built with modern web standards, zero tracking cookies, and sub-millisecond execution speeds.</p>
-        </div>
-        <div id="content-privacy" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Privacy Policy (100% Client-Side Guarantee)</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>Effective Date:</strong> October 2026</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any inputs, text, passwords, images, QR payloads, or files you process using our tools. All operations run strictly on your local device.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript Web Workers and Canvas contexts without making outbound API requests containing your data.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>3. Client-Side Privacy: We do not log, profile, or sell your input data. All processed inputs remain in volatile browser memory.
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>4. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary text, passwords, images, and calculations are never shared with or accessible to ad networks.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Questions? Contact our Data Protection Officer at <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a>.</p>
-        </div>
-        <div id="content-terms" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Terms of Service</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. While we rigorously test all algorithms (such as WCAG contrast and cryptographic generators), users should independently verify critical calculations.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
-        </div>
-        <div id="content-contact" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Contact Corelume Support</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you!</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a></p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
+    <!-- Keyboard Shortcuts Modal -->
+    <div class="modal-overlay" id="shortcuts-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+            <div class="modal-header">
+                <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+                <button type="button" class="icon-chip" id="btn-close-shortcuts" aria-label="Close Shortcuts Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="shortcuts-list">
+                <div class="shortcut-row"><span>Generate new palette</span><kbd>Space</kbd></div>
+                <div class="shortcut-row"><span>Lock / Unlock active or hovered column</span><kbd>L</kbd></div>
+                <div class="shortcut-row"><span>Undo palette change</span><span><kbd>Ctrl</kbd> + <kbd>Z</kbd></span></div>
+                <div class="shortcut-row"><span>Redo palette change</span><span><kbd>Ctrl</kbd> + <kbd>Y</kbd></span></div>
+                <div class="shortcut-row"><span>Toggle Paper Light / Studio Dark</span><kbd>T</kbd></div>
+                <div class="shortcut-row"><span>Open Keyboard Shortcuts</span><kbd>?</kbd></div>
+                <div class="shortcut-row"><span>Close active modal or drawer</span><kbd>Esc</kbd></div>
+            </div>
         </div>
     </div>
-</div>
-<script>
-(function() {
-    function initLegalModal() {
-        const modal = document.getElementById('legal-modal');
-        const closeBtn = document.getElementById('legal-modal-close');
-        if (!modal || !closeBtn) return;
-        
-        const tabs = ['about', 'privacy', 'terms', 'contact'];
-        function showTab(name) {
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                const content = document.getElementById('content-' + t);
-                if (btn && content) {
-                    if (t === name) {
-                        btn.style.color = '#38bdf8';
-                        content.style.display = 'block';
-                    } else {
-                        btn.style.color = '#94a3b8';
-                        content.style.display = 'none';
-                    }
-                }
-            });
-            modal.style.display = 'flex';
-        }
 
-        tabs.forEach(t => {
-            const btn = document.getElementById('tab-' + t);
-            if (btn) btn.addEventListener('click', () => showTab(t));
-        });
+    <!-- Legal & Transparency Modal -->
+    <div class="modal-overlay" id="legal-modal" hidden>
+        <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+            <div class="modal-header">
+                <h2 id="legal-modal-title">Corelume Transparency &amp; Legal</h2>
+                <button type="button" class="icon-chip" id="legal-modal-close" aria-label="Close Legal Modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="legal-tabs">
+                <button type="button" id="tab-about" class="mode-pill active">About Us</button>
+                <button type="button" id="tab-privacy" class="mode-pill">Privacy Policy</button>
+                <button type="button" id="tab-terms" class="mode-pill">Terms of Service</button>
+                <button type="button" id="tab-contact" class="mode-pill">Contact</button>
+            </div>
+            <div class="legal-body">
+                <div id="content-about" class="legal-content">
+                    <h3>About Corelume Tools</h3>
+                    <p>Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
+                    <p>Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, color quantization, and token export executes directly inside your browser's local sandbox.</p>
+                    <p>Founded &amp; engineered by Corelume Tech. Built with modern web standards and sub-millisecond local execution speeds.</p>
+                </div>
+                <div id="content-privacy" class="legal-content" hidden>
+                    <h3>Privacy Policy (100% Client-Side Guarantee)</h3>
+                    <p><strong>Effective Date:</strong> December 2026</p>
+                    <p><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any inputs, color palettes, images, or files you process using our tools. All operations run strictly on your local device.</p>
+                    <p><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript and HTML5 Canvas contexts without making outbound API requests containing your data.</p>
+                    <p><strong>3. Client-Side Privacy:</strong> We do not log, profile, or sell your input data. Saved palettes and UI preferences remain strictly inside your browser's localStorage.</p>
+                    <p><strong>4. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary designs, images, and color palettes are never shared with or accessible to ad networks.</p>
+                    <p>Questions? Contact our Data Protection Officer at <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a>.</p>
+                </div>
+                <div id="content-terms" class="legal-content" hidden>
+                    <h3>Terms of Service</h3>
+                    <p><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
+                    <p><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. While we rigorously test all algorithms (such as WCAG 2.1, APCA contrast, and CVD simulations), users should independently verify mission-critical specifications.</p>
+                    <p><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
+                </div>
+                <div id="content-contact" class="legal-content" hidden>
+                    <h3>Contact Corelume Support</h3>
+                    <p>Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you.</p>
+                    <p><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a></p>
+                    <p><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
+                    <p><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        document.querySelectorAll('.open-legal-modal').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const tab = link.getAttribute('data-tab') || 'about';
-                showTab(tab);
-            });
-        });
-
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLegalModal);
-    } else {
-        initLegalModal();
-    }
-})();
-</script>
-
+    <script src="script.js"></script>
 </body>
 </html>

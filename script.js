@@ -157,24 +157,58 @@ document.addEventListener('DOMContentLoaded', () => {
     const legalModalClose = document.getElementById('legal-modal-close');
     const toastEl = document.getElementById('toast');
 
-    // --- Micro-SFX (Web Audio API) ---
+    // --- Micro-SFX (Web Audio API 2-Layer Mechanical Switch Synth) ---
+    function triggerClickSynth(ctx, freq) {
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.85, now);
+        master.connect(ctx.destination);
+
+        // Layer 1: Tactile mechanical body thock (pitch sweep)
+        const bodyOsc = ctx.createOscillator();
+        const bodyGain = ctx.createGain();
+        bodyOsc.type = 'triangle';
+        bodyOsc.frequency.setValueAtTime(freq * 1.35, now);
+        bodyOsc.frequency.exponentialRampToValueAtTime(Math.max(110, freq * 0.45), now + 0.042);
+        bodyGain.gain.setValueAtTime(0.001, now);
+        bodyGain.gain.linearRampToValueAtTime(0.45, now + 0.002);
+        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.048);
+        bodyOsc.connect(bodyGain);
+        bodyGain.connect(master);
+        bodyOsc.start(now);
+        bodyOsc.stop(now + 0.052);
+
+        // Layer 2: Crisp high-frequency switch snap transient
+        const snapOsc = ctx.createOscillator();
+        const snapFilter = ctx.createBiquadFilter();
+        const snapGain = ctx.createGain();
+        snapOsc.type = 'square';
+        snapOsc.frequency.setValueAtTime(freq * 3.0, now);
+        snapOsc.frequency.exponentialRampToValueAtTime(freq * 1.4, now + 0.018);
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.setValueAtTime(2200, now);
+        snapFilter.Q.setValueAtTime(1.2, now);
+        snapGain.gain.setValueAtTime(0.001, now);
+        snapGain.gain.linearRampToValueAtTime(0.28, now + 0.0015);
+        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+        snapOsc.connect(snapFilter);
+        snapFilter.connect(snapGain);
+        snapGain.connect(master);
+        snapOsc.start(now);
+        snapOsc.stop(now + 0.025);
+    }
+
     function playClick(freq = 540) {
         if (!sfxEnabled) return;
         try {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (!Ctx) return;
             if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.012);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.014);
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().then(() => triggerClickSynth(audioCtx, freq)).catch(() => {});
+            } else {
+                triggerClickSynth(audioCtx, freq);
+            }
         } catch (e) { /* ignore audio errors */ }
     }
 
@@ -195,7 +229,10 @@ document.addEventListener('DOMContentLoaded', () => {
         sfxEnabled = !sfxEnabled;
         try { localStorage.setItem(STORAGE_SFX, String(sfxEnabled)); } catch (e) { /* ignore */ }
         updateSfxUI();
-        if (sfxEnabled) playClick(660);
+        if (sfxEnabled) {
+            playClick(600);
+            setTimeout(() => playClick(840), 55);
+        }
         showToast(sfxEnabled ? 'Tactile SFX enabled' : 'Tactile SFX muted');
     });
 
